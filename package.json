@@ -9,6 +9,6 @@
     "patterns": "node scripts/patterns.mjs"
   },
   "devDependencies": {
-    "marccent-theme": "github:marcoscenteno89/marccent-theme#94d3db82d4819b7e3f52ce5817543bbc87b65cec"
+    "marccent-theme": "github:marcoscenteno89/marccent-theme#83cd3c10ce1ebaee497974b880aecf3a3d439548"
   }
 }
