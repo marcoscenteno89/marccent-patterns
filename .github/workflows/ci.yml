@@ -1,0 +1,17 @@
+# The pattern checks pass (every pattern's classes and components exist in the pinned marccent-theme, and the stat card
+# matches its reference markup). npm test runs them; the theme comes from the pin in package.json.
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
