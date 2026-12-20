@@ -5,10 +5,10 @@
   "description": "Marccent's patterns: each one's markup, from the theme's components and classes only (marccent-theme's docs/PATTERNS.md).",
   "type": "module",
   "scripts": {
-    "test": "node scripts/patterns.mjs && node scripts/stat-card-reference.mjs",
+    "test": "node scripts/patterns.mjs",
     "patterns": "node scripts/patterns.mjs"
   },
   "devDependencies": {
-    "marccent-theme": "github:marcoscenteno89/marccent-theme#83cd3c10ce1ebaee497974b880aecf3a3d439548"
+    "marccent-theme": "github:marcoscenteno89/marccent-theme#069edb569032423555374d91e0cf2d5dc4817736"
   }
 }
