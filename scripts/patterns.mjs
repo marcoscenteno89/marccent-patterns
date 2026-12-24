@@ -7,7 +7,7 @@
  *   node scripts/patterns.mjs                 the theme this repo pins (node_modules/marccent-theme)
  *   node scripts/patterns.mjs --theme <path>  a theme checkout (marccent-theme's npm test, against its own changes)
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -15,7 +15,8 @@ const at = process.argv.indexOf('--theme');
 const THEME = at > -1 ? resolve(process.argv[at + 1]) : join(ROOT, 'node_modules', 'marccent-theme');
 const read = (dir, ext) => readdirSync(join(THEME, dir), { recursive: true }).filter((f) => f.endsWith(ext)).map((f) => readFileSync(join(THEME, dir, f), 'utf8'));
 const css = read('styles', '.css').join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
-const code = [ ...read('core', '.js'), ...read('components', '.js') ].join('\n');
+// components/ is only in themes up to rc.29: marccent-theme#1213 deleted its last files.
+const code = [ ...read('core', '.js'), ...(existsSync(join(THEME, 'components')) ? read('components', '.js') : []) ].join('\n');
 const OWN = {};
 
 let failed = 0;
