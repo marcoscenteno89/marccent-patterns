@@ -1,5 +1,5 @@
 /*
- * Patterns (marccent-theme's docs/PATTERNS.md, their markup in patterns/*.html): a pattern has nothing of its own, so
+ * Patterns (marccent-company's engineering/PATTERNS.md, their markup in patterns/*.html): a pattern has nothing of its own, so
  * every class its markup uses must be one the theme's stylesheets define (styles/), and every data-component one the
  * engine or a component writes. Fails on one that isn't, so a pattern can't lean on CSS nobody ships. Font Awesome's
  * classes (fa-*) are the icon font's; a class only for a site's own script is listed in OWN with why.
