@@ -14,7 +14,8 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const at = process.argv.indexOf('--theme');
 const THEME = at > -1 ? resolve(process.argv[at + 1]) : join(ROOT, 'node_modules', 'marccent-theme');
 const read = (dir, ext) => readdirSync(join(THEME, dir), { recursive: true }).filter((f) => f.endsWith(ext)).map((f) => readFileSync(join(THEME, dir, f), 'utf8'));
-const css = read('styles', '.css').join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+// Component CSS lives in components/<name>/ (one folder per component) as well as styles/.
+const css = [ ...read('styles', '.css'), ...(existsSync(join(THEME, 'components')) ? read('components', '.css') : []) ].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 // components/ is only in themes up to rc.29: marccent-theme#1213 deleted its last files.
 const code = [ ...read('core', '.js'), ...(existsSync(join(THEME, 'components')) ? read('components', '.js') : []) ].join('\n');
 const OWN = {};
